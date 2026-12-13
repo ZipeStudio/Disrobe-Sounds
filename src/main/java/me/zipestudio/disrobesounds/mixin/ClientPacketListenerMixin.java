@@ -8,6 +8,7 @@ import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundSetEquipmentPacket;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.HasCustomInventoryScreen;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -54,6 +55,7 @@ public abstract class ClientPacketListenerMixin {
             if (!ArmorSoundUtils.isEquippableTo(before, slot)) continue;
             if (ArmorSoundUtils.isEquippableTo(after, slot)) continue;
             if (ArmorSoundUtils.isWornOut(before)) continue;
+            if (ArmorSoundUtils.getUnequipSound(before) != null && !(entity instanceof HasCustomInventoryScreen)) continue;
 
             SoundEvent sound = ArmorSoundUtils.getSoundFromStack(before);
             if (sound == null) continue;

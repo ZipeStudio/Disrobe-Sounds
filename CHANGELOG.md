@@ -1,4 +1,5 @@
-v1.0.2:
+v1.0.3:
+- Added support for 26.4
 ### Changes
-- Added support for 26.3
-- Dropped support for some versions
+- Mount equipment now uses vanilla unequip sounds (1.21.11+)
+- Fixed an extra equip sound when shearing equipment off mobs
